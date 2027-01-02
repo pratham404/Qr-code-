@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGT Biotechnologies - HUMICIL GROW 500ML</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ef;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            background: #0b6b2d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .company {
+            text-align: center;
+            margin: 25px auto;
+        }
+
+        .company img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+        }
+
+        .company h2 {
+            color: #0b6b2d;
+            margin: 10px 0 5px;
+        }
+
+        .company p {
+            color: #f08a00;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: white;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 25px;
+            border: 2px solid #0b6b2d;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            text-align: center;
+            color: #0b6b2d;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%;
+            color: #0b6b2d;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            background: #0b6b2d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 7px;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #084d20;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 5px;
+            right: 12px;
+            font-size: 30px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                font-size: 19px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            td {
+                padding: 10px 7px;
+                font-size: 13px;
+                word-break: break-word;
+            }
+
+            td:first-child {
+                width: 42%;
+            }
+
+            button {
+                padding: 11px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>PRODUCT INFORMATION</header>
+
+    <div class="company">
+        <img src="logo.png" alt="SGT Logo">
+        <h2>SGT BIOTECHNOLOGIES</h2>
+        <p>Quality Agricultural Solutions</p>
+    </div>
+
+    <div class="card">
+        <h2>PRODUCT DETAILS</h2>
+
+        <table>
+            <tr>
+                <td>Unique Identifier</td>
+                <td>SGT-LGP-2026-002</td>
+            </tr>
+            <tr>
+                <td>Product Name</td>
+                <td>HUMICIL GROW 500ML</td>
+            </tr>
+            <tr>
+                <td>Technical Name</td>
+                <td>HUMATES (12.5%) LIQUID</td>
+            </tr>
+            <tr>
+                <td>Batch Number</td>
+                <td>HCL04</td>
+            </tr>
+            <tr>
+                <td>Mfg. Date</td>
+                <td>DEC 2026</td>
+            </tr>
+            <tr>
+                <td>Exp. Date</td>
+                <td>DEC 2029</td>
+            </tr>
+            <tr>
+                <td>Marketed By</td>
+                <td>SGT BIOTECHNOLOGIES</td>
+            </tr>
+            <tr>
+                <td>Manufactured By</td>
+                <td>SGT BIOTECHNOLOGIES</td>
+            </tr>
+            <tr>
+                <td>Customer Care</td>
+                <td>+91 9972012476</td>
+            </tr>
+        </table>
+
+        <div class="buttons">
+            <button onclick="viewLabel()">View Label</button>
+            <button onclick="openQR()">QR-code</button>
+        </div>
+    </div>
+
+    <div class="modal" id="labelModal" onclick="closeLabel(event)">
+        <div class="modal-content">
+            <span class="close" onclick="hideLabel()">&times;</span>
+            <img src="humicilgrow500ml.jpeg"
+                 alt="HUMICIL GROW 500ML Product Label"
+                 onerror="this.style.display='none'; alert('Label image not found. Please upload humicilgrow500ml.jpeg');">
+        </div>
+    </div>
+
+    <footer>
+        © 2026 SGT Biotechnologies. All Rights Reserved.
+    </footer>
+
+    <script>
+        function viewLabel() {
+            document.getElementById("labelModal").style.display = "flex";
+        }
+
+        function hideLabel() {
+            document.getElementById("labelModal").style.display = "none";
+        }
+
+        function closeLabel(event) {
+            if (event.target.id === "labelModal") {
+                hideLabel();
+            }
+        }
+
+        function openQR() {
+            const productURL =
+                "https://pratham404.github.io/Qr-code-/humicilgrow500ml.html";
+
+            window.location.href =
+                "https://pratham404.github.io/Qr-code-/qr-code.html?url=" +
+                encodeURIComponent(productURL);
+        }
+    </script>
+
+</body>
+</html>
